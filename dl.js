@@ -7,3 +7,8 @@
     document.querySelectorAll('[data-ver]').forEach(e => { e.textContent = `バージョン ${j.tag_name.replace(/^v/, '')}・約${Math.round(a.size / 1048576)}MB・`; });
   } catch (e) {}
 })();
+// 予約投稿の動画：公開の時刻を過ぎたら出す
+document.querySelectorAll('[data-from]').forEach(s => {
+  const show = () => { s.querySelectorAll('iframe[data-src]').forEach(i => { i.src = i.dataset.src; }); s.hidden = false; }, ms = Date.parse(s.dataset.from) - Date.now();
+  if (ms <= 0) show(); else if (ms < 864e5) setTimeout(show, ms);
+});
