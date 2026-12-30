@@ -2,7 +2,10 @@
 (async () => {
   try {
     const r = await fetch('https://api.github.com/repos/afou2525-hash/gakushu-search-releases/releases/latest'); if (!r.ok) return;
-    const j = await r.json(), a = (j.assets || []).find(x => /^GakushuSearch-Setup-[\d.]+\.exe$/.test(x.name)); if (!a) return;
+    const j = await r.json(), find = re => (j.assets || []).find(x => re.test(x.name));
+    // Mac 版（試験版）：いちばん新しい版にあるときだけボタンを出す
+    const m = find(/^GakushuSearch-Mac-[\d.]+\.dmg$/); if (m) { document.querySelectorAll('[data-dl-mac]').forEach(e => { e.href = m.browser_download_url; e.hidden = false; }); document.querySelectorAll('[data-mac]').forEach(e => { e.hidden = false; }); }
+    const a = find(/^GakushuSearch-Setup-[\d.]+\.exe$/); if (!a) return;
     document.querySelectorAll('[data-dl]').forEach(e => { e.href = a.browser_download_url; });
     document.querySelectorAll('[data-ver]').forEach(e => { e.textContent = `バージョン ${j.tag_name.replace(/^v/, '')}・約${Math.round(a.size / 1048576)}MB・`; });
   } catch (e) {}

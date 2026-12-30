@@ -12,6 +12,7 @@ header.top nav{display:flex;gap:4px 22px;flex-wrap:wrap}header.top nav a{color:v
 header.top nav a:hover,header.top nav a[aria-current]{color:var(--ink);border-color:var(--red)}
 h1,h2,h3{word-break:auto-phrase;line-height:1.35;font-weight:900;text-wrap:balance}
 .btn{display:inline-block;background:var(--red);color:#1b0503;font-weight:900;font-size:19px;padding:15px 30px;border-radius:10px;text-decoration:none}.btn:hover{background:#ff7a70}
+.btn[hidden]{display:none}
 .btn.sub{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.btn.sub:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 /* 先頭 */
 .hero{padding:64px 0 0;background:linear-gradient(180deg,#0a0b0e,#17306f 74%,var(--bg) 74%)}
